@@ -1,0 +1,26 @@
+{
+    "starter_kit_version": 1,
+    "description": "CS-03 Phase 4 — the Release 1 Python starter kit. `runtime_pack` is a lookup key into packages/source-intake/runtime-packs.json and nothing else: the pack owns the argv template, and the participant contributes exactly one value to it — the entrypoint path. A test asserts every value here against that registry and against packages/protocol/schemas/registry.json, so the kit cannot claim a pack that does not exist or an entrypoint the pack would refuse. All three Release 1 kits carry this file under the same name with the same keys, so one reader can compare them.",
+    "name": "rivalbyte-python-starter",
+    "version": "1.0.0",
+    "language": "python",
+    "language_version": "3.13",
+    "runtime_pack": "python-3.13",
+    "entrypoint": "bot.py",
+    "games": [
+        "texas-holdem"
+    ],
+    "dependencies": [],
+    "dependencies_note": "CS-03 assumption 8: a starter kit uses only its language's standard library. There is no requirements.txt and nothing to install, which is also why the kit's own tests run without network access.",
+    "protocol": {
+        "reads": [
+            "codesports.session_start.v2",
+            "codesports.action_request.v2",
+            "codesports.session_end.v2"
+        ],
+        "writes": [
+            "codesports.session_ready.v2",
+            "codesports.action_response.v2"
+        ]
+    }
+}

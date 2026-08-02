@@ -1,0 +1,48 @@
+#!/usr/bin/env sh
+set -eu
+
+kit_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$kit_root"
+
+command_name=${1:-help}
+
+case "$command_name" in
+    doctor)
+        command -v python3 >/dev/null 2>&1 || {
+            echo "Missing required runtime: python3" >&2
+            exit 1
+        }
+        test -f bot.json || {
+            echo "bot.json is missing" >&2
+            exit 1
+        }
+        echo "RivalByte python starter environment is ready."
+        ;;
+    run)
+        exec python3 -I bot.py
+        ;;
+    test)
+        exec python3 -m unittest discover -v
+        ;;
+    match)
+        test "${2:-}" = baseline || {
+            echo "Usage: bin/rivalbyte match baseline" >&2
+            exit 2
+        }
+        runner=${RIVALBYTE_LOCAL_RUNNER:-codesports}
+        command -v "$runner" >/dev/null 2>&1 || {
+            echo "The RivalByte local runner was not found." >&2
+            echo "Install codesports or set RIVALBYTE_LOCAL_RUNNER to its path." >&2
+            exit 1
+        }
+        output=${RIVALBYTE_MATCH_OUTPUT:-"$kit_root/codesports-run"}
+        exec "$runner" run --game texas-holdem \
+            --bot '["python3","-I","bot.py"]' \
+            --bot '["python3","-I","bot.py"]' \
+            --mirrored \
+            --out "$output"
+        ;;
+    *)
+        echo "Usage: bin/rivalbyte {doctor|run|test|match baseline}"
+        ;;
+esac

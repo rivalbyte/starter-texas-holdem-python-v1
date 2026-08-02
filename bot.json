@@ -1,0 +1,8 @@
+{
+    "schema_version": 1,
+    "game": "texas-holdem",
+    "protocol": "codesports.bot.v2",
+    "runtime": "python-3.13",
+    "entrypoint": "bot.py",
+    "source_visibility": "private"
+}

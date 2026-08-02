@@ -1,0 +1,6 @@
+{
+    "template": "texas-holdem-python-v1",
+    "template_version": "1.0.0",
+    "bot_protocol": "codesports.bot.v2",
+    "game_protocol": "texas-holdem.v1"
+}
